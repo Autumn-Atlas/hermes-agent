@@ -62,6 +62,24 @@ hermes doctor       # Diagnose any issues
 
 📖 **[Full documentation →](https://hermes-agent.nousresearch.com/docs/)**
 
+## Production Deploy Done Gate
+
+For server-side deploys and hotfixes, do not mark work complete until the deploy verifier passes.
+
+```bash
+cd /path/to/hermes-agent
+skills/software-development/production-change-guardrails/scripts/verify-hermes-deploy.sh .
+```
+
+If you are using manual Telegram confirmation, require a real ping/reply before done:
+
+```bash
+REQUIRE_TELEGRAM_ACK=1 TELEGRAM_PING_OK=1 \
+skills/software-development/production-change-guardrails/scripts/verify-hermes-deploy.sh .
+```
+
+The gate includes runtime checks for gateway health/process/status plus Telegram validation.
+
 ## CLI vs Messaging Quick Reference
 
 Hermes has two entry points: start the terminal UI with `hermes`, or run the gateway and talk to it from Telegram, Discord, Slack, WhatsApp, Signal, or Email. Once you're in a conversation, many slash commands are shared across both interfaces.
